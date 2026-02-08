@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+/* Configure Dark Mode for Tailwind 4 to use the .dark class */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #f7f6f8;
+  --background-light: #ffffff;
+  --background-dark: #f1f5f9;
+  --foreground: #0f172a;
+  --primary: #7f13ec;
+  --glass: rgba(255, 255, 255, 0.7);
+}
+
+.dark,
+:root[class~="dark"] {
+  --background: #0a0510;
+  --background-light: #1a1126;
+  --background-dark: #0a0510;
+  --foreground: #ffffff;
+  --glass: rgba(25, 16, 34, 0.7);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-background-light: var(--background-light);
+  --color-background-dark: var(--background-dark);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-glass: var(--glass);
+  --font-display: var(--font-spline-sans), sans-serif;
+  --spacing-240: 60rem;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* Material Symbols scaling and fill */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  vertical-align: middle;
+}
+
+.fill-1 {
+  font-variation-settings: 'FILL' 1 !important;
+}
+
+/* Utility Classes */
+.hero-gradient {
+  background: linear-gradient(to top, var(--background-dark) 0%, transparent 100%);
+}
+
+.lyrics-shadow {
+  text-shadow: 0 0 20px rgba(127, 19, 236, 0.6);
+}
+
+.neon-glow {
+  box-shadow: 0 0 20px rgba(127, 19, 236, 0.3);
+}
+
+/* Glassmorphism utilities */
+.glass {
+  background: var(--glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-effect {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background: rgba(25, 16, 34, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-sidebar {
+  background: rgba(26, 17, 34, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.dark .glass-sidebar {
+  background: rgba(10, 5, 16, 0.4);
+}
+
+.glass-player {
+  background: rgba(10, 5, 16, 0.85);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Tailwind Backdrop-Blur Prefixes for Safari Support */
+.backdrop-blur-sm { -webkit-backdrop-filter: blur(4px); }
+.backdrop-blur-md { -webkit-backdrop-filter: blur(12px); }
+.backdrop-blur-lg { -webkit-backdrop-filter: blur(16px); }
+.backdrop-blur-xl { -webkit-backdrop-filter: blur(24px); }
+.backdrop-blur-2xl { -webkit-backdrop-filter: blur(40px); }
+.backdrop-blur-3xl { -webkit-backdrop-filter: blur(64px); }
+
+.album-card:hover .play-overlay {
+  opacity: 1;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(127, 19, 236, 0.3);
+  border-radius: 10px;
+}
